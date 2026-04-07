@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Handhelds | Rhino Mobility Store</title>
+<style>
+:root {
+  --dk: #131921; --dk2: #15295a; --accent: #2000D5; --accent-hover: #3044B8;
+  --link: #007185; --link-hover: #c7511f; --orange: #febd69; --yellow: #ffd814;
+  --yellow-hover: #f7ca00; --border: #d5d9d9; --text: #0f1111; --muted: #565959;
+  --bg: #f7f7f7; --card-radius: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08); --shadow-md: 0 2px 8px rgba(0,0,0,.1);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,.12); --transition: all .2s ease;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Amazon Ember', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: #fff; color: var(--text); font-size: 14px; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* ── Header ── */
+.hd { background: var(--dk); padding: 8px 20px; display: flex; align-items: center; gap: 14px; }
+.hd-logo b { color: #00a8e1; font-size: 22px; font-style: italic; }
+.hd-logo small { color: #f90; font-size: 13px; font-weight: 700; font-style: italic; display: block; margin-top: -3px; }
+.hd-loc { color: #ccc; font-size: 11px; flex-shrink: 0; } .hd-loc strong { color: #fff; font-size: 13px; display: block; }
+.hd-search { flex: 1; display: flex; height: 40px; border-radius: 4px; overflow: hidden; }
+.hd-search select { background: #e6e6e6; border: none; padding: 0 8px; font-size: 11px; }
+.hd-search input { flex: 1; border: none; padding: 0 12px; font-size: 15px; outline: none; }
+.hd-search button { background: var(--orange); border: none; width: 46px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.hd-search svg { width: 20px; height: 20px; }
+.hd-r { display: flex; gap: 18px; align-items: center; flex-shrink: 0; }
+.hd-r div { color: #fff; font-size: 11px; line-height: 1.3; white-space: nowrap; } .hd-r div strong { font-size: 13px; display: block; }
+.hd-r .cart { font-size: 13px; font-weight: 700; } .hd-r .cart span { color: #f90; font-size: 18px; }
+.hd-sub { background: var(--dk2); padding: 6px 20px; display: flex; gap: 18px; overflow-x: auto; }
+.hd-sub a { color: #fff; font-size: 13px; white-space: nowrap; } .hd-sub a:hover { text-decoration: underline; }
+
+/* ── Store Nav ── */
+.sn { background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 24px; height: 52px; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.sn-brand { display: flex; align-items: center; gap: 10px; padding-right: 20px; border-right: 1px solid var(--border); height: 100%; }
+.sn-brand img { height: 22px; } .sn-brand span { font-size: 18px; font-weight: 700; color: var(--accent); letter-spacing: -.3px; }
+.sn-links { display: flex; gap: 0; margin-left: 8px; height: 100%; }
+.sn-links a { display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 500; color: var(--text); height: 100%; border-bottom: 3px solid transparent; transition: var(--transition); }
+.sn-links a:hover, .sn-links a.active { border-bottom-color: var(--accent); color: var(--accent); }
+
+/* ── Hero ── */
+.hero { width: 100%; position: relative; overflow: hidden; min-height: 500px; background: var(--dk2); }
+.hero-inner { max-width: 1440px; margin: 0 auto; padding: 60px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.hero-content h1 { font-size: 48px; font-weight: 300; color: #fff; line-height: 1.1; margin-bottom: 16px; }
+.hero-content h1 strong { font-weight: 700; }
+.hero-content p { color: rgba(255,255,255,.8); font-size: 16px; line-height: 1.6; max-width: 460px; margin-bottom: 28px; }
+.hero-cta { display: inline-block; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; padding: 14px 32px; border-radius: 4px; transition: var(--transition); }
+.hero-cta:hover { background: var(--accent-hover); }
+.hero-image { display: flex; align-items: center; justify-content: center; }
+.hero-image img { max-height: 380px; object-fit: contain; filter: drop-shadow(0 16px 48px rgba(0,0,0,.3)); }
+
+/* ── Breadcrumb ── */
+.breadcrumb { padding: 14px 24px; font-size: 13px; color: var(--muted); max-width: 1440px; margin: 0 auto; }
+.breadcrumb a { color: var(--link); } .breadcrumb a:hover { text-decoration: underline; }
+
+/* ── Sections ── */
+.section { padding: 48px 24px; max-width: 1440px; margin: 0 auto; }
+.section-alt { background: var(--bg); }
+.section-title { font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 8px; letter-spacing: -.5px; }
+.section-subtitle { font-size: 15px; color: var(--muted); margin-bottom: 32px; }
+
+/* ── Feature Specs Strip ── */
+.specs-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: #fff; border: 1px solid #eee; border-radius: var(--card-radius); overflow: hidden; margin-bottom: 48px; }
+.spec-item { padding: 28px 20px; text-align: center; border-right: 1px solid #eee; }
+.spec-item:last-child { border-right: none; }
+.spec-item .spec-val { font-size: 28px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+.spec-item .spec-label { font-size: 13px; color: var(--muted); }
+
+/* ── Gallery Grid ── */
+.gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 48px; }
+.gallery-item { border-radius: var(--card-radius); overflow: hidden; background: #f8f8f8; display: flex; align-items: center; justify-content: center; padding: 32px; min-height: 280px; }
+.gallery-item img { max-height: 260px; object-fit: contain; }
+.gallery-item.dark { background: var(--dk2); }
+
+/* ── Spec Feature Cards ── */
+.spec-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.spec-card { border-radius: var(--card-radius); overflow: hidden; position: relative; min-height: 220px; background: #111; display: flex; flex-direction: column; justify-content: flex-start; padding: 24px; }
+.spec-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.spec-card-content { position: relative; z-index: 2; }
+.spec-card-label { font-size: 13px; color: rgba(255,255,255,.6); margin-bottom: 4px; }
+.spec-card-value { font-size: 22px; font-weight: 700; color: #fff; }
+
+/* ── Split Banner ── */
+.split-banner { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 48px; }
+.split-card { position: relative; border-radius: var(--card-radius); overflow: hidden; min-height: 280px; }
+.split-card img { width: 100%; height: 100%; object-fit: cover; }
+.split-card-overlay { position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.7)); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; }
+.split-card-overlay h3 { color: #fff; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.split-card-overlay p { color: rgba(255,255,255,.8); font-size: 14px; }
+
+/* ── Full-Width Feature ── */
+.fw-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 48px; }
+.fw-feature.reverse { direction: rtl; }
+.fw-feature.reverse > * { direction: ltr; }
+.fw-feature-img { border-radius: var(--card-radius); overflow: hidden; background: #f8f8f8; display: flex; align-items: center; justify-content: center; padding: 40px; }
+.fw-feature-img img { max-height: 300px; object-fit: contain; }
+.fw-feature-text h3 { font-size: 24px; font-weight: 800; margin-bottom: 12px; }
+.fw-feature-text p { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.fw-feature-text ul { list-style: none; padding: 0; }
+.fw-feature-text ul li { font-size: 14px; padding: 6px 0; padding-left: 24px; position: relative; color: var(--text); }
+.fw-feature-text ul li::before { content: '\2713'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+/* ── Product Grid ── */
+.prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.prod-card { background: #fff; border-radius: var(--card-radius); overflow: hidden; border: 1px solid #eee; transition: var(--transition); position: relative; }
+.prod-card:hover { box-shadow: var(--shadow-lg); border-color: var(--accent); transform: translateY(-4px); }
+.prod-card-badge { position: absolute; top: 12px; left: 12px; background: linear-gradient(to bottom, #f0b04a, #e47911); color: #111; padding: 3px 10px; font-size: 11px; font-weight: 700; border-radius: 3px; z-index: 2; }
+.prod-card-img { aspect-ratio: 1; background: #fafafa; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: hidden; }
+.prod-card-img img { max-height: 180px; object-fit: contain; transition: transform .3s ease; }
+.prod-card:hover .prod-card-img img { transform: scale(1.06); }
+.prod-card-info { padding: 16px 18px 20px; }
+.prod-card-info h4 { font-size: 14px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; color: var(--text); }
+.prod-card-stars { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+.prod-card-stars .stars { color: #de7921; font-size: 13px; letter-spacing: 1px; }
+.prod-card-stars .count { font-size: 12px; color: var(--link); }
+.prod-card-price { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.prod-card-price .cents { font-size: 12px; vertical-align: super; }
+.prod-card-ship { font-size: 12px; color: #565959; margin-bottom: 10px; }
+.prod-card-ship b { color: var(--text); }
+.prime-badge { color: #00a8e1; font-weight: 700; font-style: italic; font-size: 13px; }
+.prod-card-btn { display: block; width: 100%; background: var(--yellow); border: none; padding: 9px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; transition: var(--transition); }
+.prod-card-btn:hover { background: var(--yellow-hover); }
+.prod-card-also { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; margin-bottom: 4px; }
+
+/* ── Carrier Strip ── */
+.carrier-strip { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 32px 0; }
+.carrier-strip p { font-size: 16px; color: var(--text); white-space: nowrap; }
+.carrier-strip img { max-height: 36px; object-fit: contain; }
+
+/* ── CTA ── */
+.cta-banner { background: linear-gradient(135deg, #2000D5 0%, #15295a 100%); text-align: center; padding: 48px 24px; }
+.cta-banner h2 { color: #fff; font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+.cta-banner p { color: rgba(255,255,255,.85); font-size: 15px; margin-bottom: 24px; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cta-banner a { display: inline-block; background: #fff; color: var(--accent); font-size: 15px; font-weight: 700; padding: 12px 36px; border-radius: 24px; transition: var(--transition); }
+.cta-banner a:hover { background: #f0f0f0; }
+
+/* ── Footer ── */
+.ft { background: var(--dk2); color: #ddd; padding: 40px 24px; }
+.ft-inner { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.ft h4 { color: #fff; font-size: 15px; margin-bottom: 14px; }
+.ft a { display: block; font-size: 13px; color: #ddd; margin-bottom: 8px; transition: var(--transition); }
+.ft a:hover { color: #fff; text-decoration: underline; }
+.ft-bottom { background: var(--dk); padding: 20px; text-align: center; }
+.ft-bottom p { color: #999; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="hd">
+  <div class="hd-logo"><b style="color:#00a8e1;font-size:24px;font-style:italic;">business</b><small style="color:#f90;font-size:15px;font-weight:700;font-style:italic;display:block;margin-top:-4px;">prime</small></div>
+  <div class="hd-loc" style="display:flex;align-items:center;gap:6px;"><span style="font-size:16px;">&#9678;</span><div>Delivering to Palatine 60074<br><strong>Update location</strong></div></div>
+  <div class="hd-search">
+    <select><option>All</option></select>
+    <input placeholder="Search Rhino Mobility">
+    <button style="background:#3665f3;border-radius:0 4px 4px 0;"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 2a8 8 0 015.29 13.71l4.5 4.5-1.42 1.42-4.5-4.5A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z"/></svg></button>
+  </div>
+  <div class="hd-r">
+    <div style="display:flex;align-items:center;gap:4px;"><span style="font-size:14px;">EN</span></div>
+    <div style="display:flex;align-items:center;gap:6px;"><span style="color:#e47911;font-size:18px;">&#128276;</span><div>Hello, sign in<strong>Account &amp; Lists &#9662;</strong></div></div>
+    <div>Returns<strong>&amp; Orders</strong></div>
+    <div class="cart"><span>&#128722;</span></div>
+  </div>
+</header>
+<div class="hd-sub">
+  <a href="#">&#9776; All</a><a href="#">Get the app &#9662;</a><a href="#">Business Essentials</a><a href="#">Same-Day Delivery</a><a href="#">Climate Pledge Friendly</a><a href="#">Buy Again</a><a href="#" style="margin-left:auto;">Lists &#9662;</a><a href="#" style="color:#f90;font-weight:700;">Business Prime &#9662;</a>
+</div>
+
+<!-- ══ STORE NAV ══ -->
+<nav class="sn">
+  <a class="sn-brand" href="index.html">
+    <img src="assets/logos/rhino-logo.png" alt="Rhino Mobility" style="height:22px;">
+      </a>
+  <div class="sn-links">
+    <a href="index.html">Home</a>
+    <a href="tablets.html">Tablets</a>
+    <a href="handhelds.html" class="active">Handhelds</a>
+    <a href="connectivity.html">Connectivity</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+        <img src="assets/logos/rhino-logo.png" alt="Rhino" style="width:120px;filter:brightness(0) invert(1);">
+        <span style="color:rgba(255,255,255,.7);font-size:15px;">for Business</span>
+      </div>
+      <h1><strong>Enterprise Handhelds</strong><br>The RHINO C6.</h1>
+      <p>A 6" dual SIM enterprise smartphone powered by Qualcomm Snapdragon 680. Global LTE connectivity, fingerprint biometric security, and Android Enterprise certification for frontline workforce deployment.</p>
+      <a class="hero-cta" href="#products">Shop Now</a>
+    </div>
+    <div class="hero-image">
+      <img src="assets/products/rhino-c6-hero.png" alt="RHINO C6 Enterprise Handheld">
+    </div>
+  </div>
+</section>
+
+<!-- ══ BREADCRUMB ══ -->
+<div class="breadcrumb">
+  <a href="index.html">Rhino Mobility</a> &rsaquo; <strong>Handhelds</strong>
+</div>
+
+<!-- ══ PRODUCT GALLERY ══ -->
+<div class="section">
+  <h2 class="section-title">The RHINO C6</h2>
+  <p class="section-subtitle">Enterprise-grade handheld built for the frontline workforce.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/lifestyle/c6-gallery-1.png" alt="RHINO C6 front and back">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/lifestyle/c6-gallery-2.png" alt="RHINO C6 angles">
+    </div>
+  </div>
+</div>
+
+<!-- ══ SPEC FEATURE CARDS ══ -->
+<div style="background:#000;">
+  <div class="section">
+    <div class="spec-cards">
+      <div class="spec-card">
+        <img src="assets/lifestyle/c6-camera.png" alt="Rear Camera">
+        <div class="spec-card-content">
+          <div class="spec-card-label">Rear Camera</div>
+          <div class="spec-card-value">13 MP</div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <img src="assets/lifestyle/c6-chipset.png" alt="Chipset">
+        <div class="spec-card-content">
+          <div class="spec-card-label">Chipset</div>
+          <div class="spec-card-value">Qualcomm Snapdragon 680</div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <img src="assets/lifestyle/c6-battery.png" alt="Battery">
+        <div class="spec-card-content">
+          <div class="spec-card-label">Battery Life</div>
+          <div class="spec-card-value">4000mAh</div>
+        </div>
+      </div>
+    </div>
+    <div class="spec-cards" style="margin-top:12px;">
+      <div class="spec-card">
+        <img src="assets/lifestyle/c6-network.png" alt="Memory">
+        <div class="spec-card-content">
+          <div class="spec-card-label">Memory</div>
+          <div class="spec-card-value">4GB RAM | 32GB Storage</div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <img src="assets/lifestyle/c6-memory.png" alt="Network">
+        <div class="spec-card-content">
+          <div class="spec-card-label">Network</div>
+          <div class="spec-card-value">Global LTE with SIM and eSIM</div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <img src="assets/lifestyle/c6-fingerprint.png" alt="Fingerprint">
+        <div class="spec-card-content">
+          <div class="spec-card-label">Biometric sensor</div>
+          <div class="spec-card-value">Fingerprint sensor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FEATURE: C6 Overview ══ -->
+<div class="section-alt">
+  <div class="section">
+    <div class="fw-feature">
+      <div class="fw-feature-img">
+        <img src="assets/products/rhino-c6-display.png" alt="RHINO C6 Display">
+      </div>
+      <div class="fw-feature-text">
+        <h3>RHINO C6 — Built for the Frontline</h3>
+        <p>A purpose-built 6" enterprise smartphone designed for demanding field environments. Powered by Qualcomm Snapdragon 680 with all-day battery life and biometric security for workforce deployment at scale.</p>
+        <ul>
+          <li>6" HD+ display</li>
+          <li>Snapdragon 680 processor</li>
+          <li>4GB RAM / 32GB storage</li>
+          <li>13MP rear camera</li>
+          <li>Fingerprint biometric security</li>
+          <li>Global LTE with VoLTE</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FEATURE: Connectivity (Reversed) ══ -->
+<div class="section">
+  <div class="fw-feature reverse">
+    <div class="fw-feature-img">
+      <img src="assets/products/rhino-c6-device.png" alt="RHINO C6 Device">
+    </div>
+    <div class="fw-feature-text">
+      <h3>Connected Everywhere</h3>
+      <p>Stay connected across any network with dual SIM and eSIM support. The RHINO C6 delivers reliable global LTE coverage with VoLTE and VoWiFi for seamless voice and data in every deployment scenario.</p>
+      <ul>
+        <li>Dual SIM + eSIM support</li>
+        <li>Global LTE bands</li>
+        <li>VoLTE and VoWiFi</li>
+        <li>Wi-Fi 802.11ac</li>
+        <li>Bluetooth 5.0</li>
+        <li>NFC</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FEATURE: Enterprise Ready ══ -->
+<div class="section-alt">
+  <div class="section">
+    <div class="fw-feature">
+      <div class="fw-feature-img">
+        <img src="assets/lifestyle/c6-gallery-2.png" alt="RHINO C6 Enterprise Management">
+      </div>
+      <div class="fw-feature-text">
+        <h3>Enterprise-Grade Management</h3>
+        <p>Deploy, configure, and manage at scale with full Android Enterprise support. RHINO OEMConfig and zero-touch enrollment streamline fleet provisioning across your entire organization.</p>
+        <ul>
+          <li>Android Enterprise Recommended</li>
+          <li>Zero-touch enrollment</li>
+          <li>RHINO OEMConfig</li>
+          <li>90-day security updates</li>
+          <li>3+ year availability</li>
+          <li>Google Play Protect</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LIFESTYLE BANNERS ══ -->
+<div class="section">
+  <div class="split-banner">
+    <div class="split-card">
+      <img src="assets/lifestyle/c6-veeone-health.jpg" alt="Healthcare Ready">
+      <div class="split-card-overlay">
+        <h3>Healthcare Ready</h3>
+        <p>Purpose-built for clinical workflows, patient engagement, and mobile health applications</p>
+      </div>
+    </div>
+    <div class="split-card">
+      <img src="assets/lifestyle/business-man-laptop.jpg" alt="Built for Every Workflow">
+      <div class="split-card-overlay">
+        <h3>Built for Every Workflow</h3>
+        <p>From field service and logistics to retail and warehouse — engineered to keep your team connected</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRODUCT GRID ══ -->
+<div class="section-alt">
+  <div class="section" id="products">
+    <h2 class="section-title">Shop Enterprise Handhelds</h2>
+    <p class="section-subtitle">RHINO C6 — Android Enterprise Recommended with 3+ year availability</p>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-card-img"><img src="assets/products/rhino-t105.png" alt="RHINO T105"></div>
+        <div class="prod-card-info">
+          <div class="prod-card-also">Also from Rhino</div>
+          <h4>RHINO T105 5G 11" Enterprise Tablet - Android 14, Zero-Touch</h4>
+          <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">2,847</span></div>
+          <div class="prod-card-price">$499<span class="cents">99</span></div>
+          <div class="prod-card-ship"><span class="prime-badge">prime</span> FREE delivery <b>Tomorrow</b></div>
+          <button class="prod-card-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="prod-card" style="max-width:400px;justify-self:center;">
+        <span class="prod-card-badge">Best Seller</span>
+        <div class="prod-card-img"><img src="assets/products/rhino-c6.png" alt="RHINO C6"></div>
+        <div class="prod-card-info">
+          <h4>RHINO C6 6" Enterprise Handheld - Dual SIM, Snapdragon 680, Android Enterprise</h4>
+          <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">4,521</span></div>
+          <div class="prod-card-price">$249<span class="cents">99</span></div>
+          <div class="prod-card-ship"><span class="prime-badge">prime</span> FREE delivery <b>Tomorrow</b></div>
+          <button class="prod-card-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-card-img"><img src="assets/products/rhino-h1.png" alt="RHINO H1"></div>
+        <div class="prod-card-info">
+          <div class="prod-card-also">Also from Rhino</div>
+          <h4>RHINO H1 Mobile Hotspot - 5G/LTE, Enterprise Connectivity</h4>
+          <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">1,203</span></div>
+          <div class="prod-card-price">$149<span class="cents">99</span></div>
+          <div class="prod-card-ship"><span class="prime-badge">prime</span> FREE delivery <b>Wed, Apr 9</b></div>
+          <button class="prod-card-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CARRIERS ══ -->
+<div class="section">
+  <div class="carrier-strip">
+    <p>Compatible with all US wireless carriers.</p>
+    <img src="assets/logos/carriers.png" alt="Verizon Business, T-Priority, Android, T-Mobile Network Certified, Snapdragon">
+  </div>
+</div>
+
+<!-- ══ CTA ══ -->
+<div class="cta-banner">
+  <h2>Deploy the RHINO C6 at Scale</h2>
+  <p>Enterprise pricing and dedicated support for fleet deployments of 50+ devices.</p>
+  <a href="#">Contact Sales</a>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="ft">
+  <div class="ft-inner">
+    <div><h4>Rhino Mobility</h4><a href="#">About</a><a href="#">Enterprise Solutions</a><a href="#">Industries</a><a href="#">Case Studies</a></div>
+    <div><h4>Product Categories</h4><a href="tablets.html">Tablets</a><a href="handhelds.html">Handhelds & Phones</a><a href="connectivity.html">Hotspots & Connectivity</a></div>
+    <div><h4>Enterprise Features</h4><a href="#">Zero-Touch</a><a href="#">OEMConfig</a><a href="#">Android Enterprise</a><a href="#">Security Updates</a></div>
+    <div><h4>Support</h4><a href="#">Business Support</a><a href="#">Warranty</a><a href="#">Contact Sales</a><a href="#">Returns</a></div>
+  </div>
+</footer>
+<div class="ft-bottom"><p>&copy; 2026 Rhino Mobility. All rights reserved.</p></div>
+
+</body>
+</html>
